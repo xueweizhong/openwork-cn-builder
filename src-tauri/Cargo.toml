@@ -1,0 +1,18 @@
+[package]
+name = "openwork_localizer"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+walkdir = "2.5"
+globset = "0.4"
+dirs = "6.0"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

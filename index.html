@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenWork 汉化构建器</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="titlebar-spacer"></div>
+      <header class="header">
+        <div>
+          <h1>OpenWork 汉化构建器</h1>
+          <p class="sub">自动获取最新版英文/中文仓库，完成汉化并打包。</p>
+        </div>
+        <div class="status" id="statusBadge">就绪</div>
+      </header>
+
+      <section class="panel">
+        <h2>版本</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="label">英文仓库</div>
+            <div class="value" id="enVersion">未检查</div>
+          </div>
+          <div class="card">
+            <div class="label">中文仓库</div>
+            <div class="value" id="zhVersion">未检查</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="checkUpdates">检查更新</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>汉化与打包</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="label">平台选择</div>
+            <div class="value">
+              <label class="radio">
+                <input type="radio" name="platform" value="mac" checked />
+                <span>macOS</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="platform" value="win" />
+                <span>Windows</span>
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="label">构建目录</div>
+            <div class="value" id="workspacePath">~/.openwork-localizer/workspace</div>
+          </div>
+          <div class="card">
+            <div class="label">产物目录</div>
+            <div class="value" id="outputPath">~/Desktop/OpenWork_Builds</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="startPipeline">开始汉化并打包</button>
+          <button id="cleanWorkspace" class="ghost">清理工作区</button>
+        </div>
+        <div class="summary" id="syncSummary">暂无变更统计</div>
+        <div class="steps" id="pipelineSteps">
+          <div class="step" data-step="check">检查最新版本</div>
+          <div class="step" data-step="sync">汉化同步</div>
+          <div class="step" data-step="deps">安装依赖</div>
+          <div class="step" data-step="build">构建并打包</div>
+          <div class="step" data-step="done">完成输出</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>日志</h2>
+        <pre class="log" id="logBox"></pre>
+      </section>
+
+      <section class="panel tips">
+        <h2>安全提示（默认不签名）</h2>
+        <p>macOS：系统设置 → 隐私与安全性 → 仍要打开</p>
+        <p>Windows：若被拦截，选择“仍要运行”或在 SmartScreen 中允许。</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
